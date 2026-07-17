@@ -1,0 +1,196 @@
+# Flight Booking Application - Requirements
+# Project: Flight Booking App (Lovable Stack)
+# Generated: 2026-07-17
+
+================================================================================
+1. FUNCTIONAL REQUIREMENTS
+================================================================================
+
+FR-001  User Registration
+        The system shall allow new users to register using email and password.
+
+FR-002  User Authentication
+        The system shall authenticate users via email/password and Google OAuth.
+
+FR-003  Password Security
+        Passwords shall be hashed and never stored in plain text.
+
+FR-004  Role-Based Access Control
+        The system shall support at least two roles: USER and ADMIN.
+
+FR-005  User Profile Management
+        Authenticated users shall be able to view and update their profile.
+
+FR-006  Flight Search
+        Users shall search for flights by origin, destination, departure date,
+        return date (optional), number of passengers, and class.
+
+FR-007  One-Way Booking
+        Users shall be able to book one-way flights.
+
+FR-008  Round-Trip Booking
+        Users shall be able to book outbound and return flights together.
+
+FR-009  Passenger Details
+        The booking flow shall capture full name, date of birth, passport/ID
+        number, nationality, and contact details per passenger.
+
+FR-010  Seat Selection
+        Users shall be able to select seats from an interactive seat map.
+
+FR-011  Meal/Baggage Add-ons
+        Users shall be able to select meal preferences and checked baggage.
+
+FR-012  Fare Summary
+        The system shall display a fare breakdown including base fare, taxes,
+        fees, and add-ons before payment.
+
+FR-013  Payment Processing
+        The system shall integrate with Stripe for secure payment processing.
+
+FR-014  Booking Confirmation
+        After successful payment, the system shall generate a booking reference
+        and confirmation screen.
+
+FR-015  E-Ticket Generation
+        The system shall generate a downloadable ticket/confirmation document.
+
+FR-016  Booking History
+        Authenticated users shall be able to view their past and upcoming
+        bookings.
+
+FR-017  Booking Cancellation
+        Users shall be able to cancel eligible bookings and receive a refund.
+
+FR-018  Seat Inventory Management
+        The system shall atomically decrement/increment seat inventory on
+        booking and cancellation.
+
+FR-019  Flight Listings
+        The system shall display available flights with airline, schedule,
+        duration, stops, and price.
+
+FR-020  Filtering and Sorting
+        Users shall filter flights by price range, airlines, stops, and sort by
+        price, duration, or departure time.
+
+FR-021  Admin Flight Management
+        Admins shall be able to create, update, and delete flight records.
+
+FR-022  Admin Airline Management
+        Admins shall be able to manage airline records.
+
+FR-023  Admin Airport Management
+        Admins shall be able to manage airport records.
+
+FR-024  Admin Booking Oversight
+        Admins shall be able to view and manage all bookings.
+
+FR-025  Admin User Management
+        Admins shall be able to view users and assign roles.
+
+FR-026  Revenue Analytics
+        Admins shall be able to view revenue and booking statistics.
+
+================================================================================
+2. NON-FUNCTIONAL REQUIREMENTS
+================================================================================
+
+NFR-001  Responsive UI
+         The application shall be fully responsive across mobile, tablet, and
+         desktop viewports.
+
+NFR-002  Performance
+         Page loads shall complete within 3 seconds on a standard connection.
+
+NFR-003  Security
+         All authenticated endpoints shall use secure sessions/JWT and enforce
+         Row-Level Security (RLS) at the database level.
+
+NFR-004  Data Validation
+         All user inputs shall be validated on both client and server sides.
+
+NFR-005  Error Handling
+         The system shall provide user-friendly error messages and log errors
+         securely.
+
+NFR-006  Accessibility
+         The UI shall follow WCAG 2.1 AA guidelines where applicable.
+
+NFR-007  Browser Compatibility
+         The application shall support the latest two versions of major browsers.
+
+NFR-008  Scalability
+         The architecture shall support horizontal scaling via serverless
+         functions and managed database.
+
+NFR-009  Maintainability
+         Code shall follow clean architecture principles with clear separation
+         of concerns.
+
+NFR-010  Testing
+         The project shall include unit tests and integration tests for core
+         business logic.
+
+================================================================================
+3. TECHNICAL REQUIREMENTS
+================================================================================
+
+Frontend:
+  - React 19
+  - TanStack Router / TanStack Start
+  - TanStack Query
+  - Tailwind CSS v4
+  - shadcn/ui components
+  - TypeScript
+  - Vite 7
+
+Backend:
+  - TanStack Server Functions (createServerFn)
+  - Lovable Cloud (PostgreSQL + RLS)
+  - Supabase Auth (email/password + Google OAuth)
+
+Database:
+  - PostgreSQL
+  - Row-Level Security (RLS) enabled on all user-facing tables
+  - Migrations managed via Lovable Cloud
+
+Payments:
+  - Stripe integration for processing card payments
+
+Deployment:
+  - Lovable Cloud hosting
+  - Docker support (optional)
+  - Environment-based configuration
+
+================================================================================
+4. DEPENDENCIES (Node.js / package.json)
+================================================================================
+
+Core runtime and framework dependencies are managed in package.json.
+Key categories include:
+  - @tanstack/react-start
+  - @tanstack/react-router
+  - @tanstack/react-query
+  - @supabase/supabase-js
+  - stripe
+  - react, react-dom
+  - tailwindcss
+  - zod
+  - date-fns
+  - lucide-react
+  - class-variance-authority, clsx, tailwind-merge
+
+For the exact pinned versions, refer to package.json and bun.lock.
+
+================================================================================
+5. CONSTRAINTS
+================================================================================
+
+- The application targets a serverless edge runtime; avoid Node-only packages
+  in server functions (e.g., child_process, sharp, puppeteer).
+- All new public schema tables must include GRANT statements and RLS policies.
+- User roles must be stored in a separate user_roles table, not on the profile.
+- Admin operations must be verified server-side using the has_role security
+  definer function.
+- Payment secrets must be stored via Lovable secrets management, never in code.
